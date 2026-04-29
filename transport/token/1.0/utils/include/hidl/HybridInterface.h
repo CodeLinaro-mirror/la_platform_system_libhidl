@@ -385,7 +385,7 @@ private:
         return getHalVariant().index();                                                        \
     }                                                                                          \
     constexpr uint32_t I##INTERFACE::sGetHalTokenTransactionCode;                              \
-    static const ::android::StaticString16 I##INTERFACE##_desc_str16(u##NAME);                 \
+    static const ::android::String16StaticStorage I##INTERFACE##_desc_str16(u##NAME);          \
     const ::android::String16 I##INTERFACE::descriptor(I##INTERFACE##_desc_str16);             \
     const ::android::String16& I##INTERFACE::getInterfaceDescriptor() const {                  \
         return I##INTERFACE::descriptor;                                                       \
