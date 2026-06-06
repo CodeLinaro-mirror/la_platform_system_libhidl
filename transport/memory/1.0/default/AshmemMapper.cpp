@@ -31,7 +31,7 @@ namespace implementation {
 
 // Methods from ::android::hidl::memory::V1_0::IMapper follow.
 Return<sp<IMemory>> AshmemMapper::mapMemory(const hidl_memory& mem) {
-    if (mem.handle()->numFds == 0) {
+    if (mem.handle() == nullptr || mem.handle()->numFds == 0) {
         return nullptr;
     }
 
@@ -46,7 +46,7 @@ Return<sp<IMemory>> AshmemMapper::mapMemory(const hidl_memory& mem) {
     }
 
     int fd = mem.handle()->data[0];
-    void* data = mmap(0, mem.size(), PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
+    void* data = mmap(0, mem.size(), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
     if (data == MAP_FAILED) {
         // mmap never maps at address zero without MAP_FIXED, so we can avoid
         // exposing clients to MAP_FAILED.

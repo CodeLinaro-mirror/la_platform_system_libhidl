@@ -39,7 +39,7 @@ static std::mutex gMutex;
 static std::once_flag gOnceFlagLog;
 
 static sp<IMemory> createAshmemMemory(const hidl_memory& mem) {
-    if (mem.handle()->numFds == 0) {
+    if (mem.handle() == nullptr || mem.handle()->numFds == 0) {
         return nullptr;
     }
 

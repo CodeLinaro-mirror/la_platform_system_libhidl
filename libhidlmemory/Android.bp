@@ -72,3 +72,28 @@ cc_library {
     },
     min_sdk_version: "29",
 }
+
+cc_fuzz {
+    name: "libhidlmemory_fuzzer",
+    defaults: ["libhidl-defaults"],
+    srcs: ["libhidlmemory_fuzzer.cpp"],
+    shared_libs: [
+        "libhidlmemory",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+        "libcutils",
+        "android.hidl.memory@1.0",
+        "android.hidl.memory.token@1.0",
+        "libbase",
+    ],
+    host_supported: true,
+    fuzz_config: {
+        users: "multi_user",
+        vector: "local_no_privileges_required",
+        fuzzed_code_usage: "shipped",
+        service_privilege: "privileged",
+        triage_assignee: "wilberthman@google.com",
+        cc: ["devinmoore@google.com"],
+    },
+}
